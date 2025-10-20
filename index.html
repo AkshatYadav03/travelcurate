@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelCurate | Smart Holiday Planning</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles & Variables */
+        :root {
+            --primary: #008cff;
+            --primary-dark: #0066cc;
+            --secondary: #ff5722;
+            --light: #f5f7fa;
+            --dark: #333;
+            --gray: #666;
+            --light-gray: #e0e0e0;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Search Section */
+        .search-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-top: -50px;
+            position: relative;
+            z-index: 100;
+        }
+
+        .search-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background-color: var(--light);
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            padding: 12px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius);
+            font-size: 16px;
+        }
+
+        .search-btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .search-btn:hover {
+            background-color: #e64a19;
+        }
+
+        /* Personality Quiz */
+        .quiz-section {
+            padding: 60px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--light);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .quiz-progress {
+            height: 8px;
+            background-color: var(--light-gray);
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .quiz-progress-bar {
+            height: 100%;
+            background-color: var(--primary);
+            width: 20%;
+            transition: width 0.5s;
+        }
+
+        .quiz-question {
+            margin-bottom: 30px;
+        }
+
+        .quiz-question h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .quiz-option {
+            background-color: white;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius);
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(0, 140, 255, 0.05);
+        }
+
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        /* Travel Themes */
+        .themes-section {
+            padding: 60px 0;
+            background-color: var(--light);
+        }
+
+        .theme-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .theme-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .theme-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .theme-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .theme-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .theme-card:hover .theme-img img {
+            transform: scale(1.1);
+        }
+
+        .theme-content {
+            padding: 20px;
+        }
+
+        .theme-content h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .theme-content p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        /* Packages Section */
+        .packages-section {
+            padding: 60px 0;
+            background-color: white;
+        }
+
+        .package-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background-color: var(--light);
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .package-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .package-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .package-img {
+            height: 200px;
+            position: relative;
+        }
+
+        .package-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .package-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .package-content {
+            padding: 20px;
+        }
+
+        .package-destination {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .package-duration {
+            color: var(--gray);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .package-highlights {
+            margin-bottom: 15px;
+        }
+
+        .package-highlights ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .package-highlights li {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .package-highlights i {
+            color: var(--success);
+        }
+
+        .package-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .price span {
+            font-size: 14px;
+            color: var(--gray);
+            font-weight: 400;
+            text-decoration: line-through;
+            margin-left: 5px;
+        }
+
+        /* Payment Section */
+        .payment-section {
+            padding: 60px 0;
+            background-color: var(--light);
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .payment-option {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .payment-option:hover {
+            transform: translateY(-5px);
+        }
+
+        .payment-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-links {
+            list-style-type: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-compass"></i>
+                    <span>TravelCurate</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#" class="active">Holidays</a>
+                    <a href="#">Hotels</a>
+                    <a href="#">Flights</a>
+                    <a href="#">Activities</a>
+                    <a href="#">Deals</a>
+                </div>
+                <div class="user-actions">
+                    <button class="btn btn-outline">Login</button>
+                    <button class="btn btn-primary">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Discover Your Perfect Holiday</h1>
+            <p>Let our intelligent system understand your travel personality and curate personalized holiday experiences just for you.</p>
+            <button class="btn btn-primary">Start Your Journey</button>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="container">
+        <div class="search-section">
+            <div class="search-tabs">
+                <div class="tab active">Holiday Packages</div>
+                <div class="tab">Customize Trip</div>
+                <div class="tab">Weekend Getaways</div>
+            </div>
+            <form class="search-form">
+                <div class="form-group">
+                    <label for="destination">Destination</label>
+                    <input type="text" id="destination" placeholder="Where do you want to go?">
+                </div>
+                <div class="form-group">
+                    <label for="travel-date">Travel Date</label>
+                    <input type="date" id="travel-date">
+                </div>
+                <div class="form-group">
+                    <label for="duration">Duration</label>
+                    <select id="duration">
+                        <option value="">Select Duration</option>
+                        <option value="3-5">3-5 Days</option>
+                        <option value="5-7">5-7 Days</option>
+                        <option value="7-10">7-10 Days</option>
+                        <option value="10+">10+ Days</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="travelers">Travelers</label>
+                    <select id="travelers">
+                        <option value="1">1 Traveler</option>
+                        <option value="2" selected>2 Travelers</option>
+                        <option value="3">3 Travelers</option>
+                        <option value="4">4 Travelers</option>
+                        <option value="4+">4+ Travelers</option>
+                    </select>
+                </div>
+                <button type="submit" class="search-btn">Search Holidays</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Personality Quiz Section -->
+    <section class="quiz-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Discover Your Travel Personality</h2>
+                <p>Answer a few questions to help us understand your preferences and we'll recommend the perfect holiday experiences for you.</p>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" style="width: 20%"></div>
+                </div>
+                <div class="quiz-question">
+                    <h3>What type of holiday experience are you looking for?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option">
+                            <h4>Relaxation & Wellness</h4>
+                            <p>Spa retreats, beach holidays, meditation centers</p>
+                        </div>
+                        <div class="quiz-option">
+                            <h4>Adventure & Thrill</h4>
+                            <p>Trekking, water sports, wildlife safaris</p>
+                        </div>
+                        <div class="quiz-option">
+                            <h4>Cultural Immersion</h4>
+                            <p>Historical sites, local festivals, traditional cuisine</p>
+                        </div>
+                        <div class="quiz-option">
+                            <h4>Urban Exploration</h4>
+                            <p>City tours, shopping, nightlife, modern architecture</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="quiz-navigation">
+                    <button class="btn btn-outline" disabled>Previous</button>
+                    <button class="btn btn-primary">Next</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Themes Section -->
+    <section class="themes-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Curated Travel Themes</h2>
+                <p>Explore handpicked holiday experiences based on your interests and preferences</p>
+            </div>
+            <div class="theme-cards">
+                <div class="theme-card">
+                    <div class="theme-img">
+                        <img src="https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Beach Holidays">
+                    </div>
+                    <div class="theme-content">
+                        <h3>Beach Escapes</h3>
+                        <p>Relax on pristine beaches with crystal clear waters and luxurious resorts</p>
+                        <button class="btn btn-outline">Explore</button>
+                    </div>
+                </div>
+                <div class="theme-card">
+                    <div class="theme-img">
+                        <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Mountain Adventures">
+                    </div>
+                    <div class="theme-content">
+                        <h3>Mountain Adventures</h3>
+                        <p>Trek through breathtaking landscapes and experience nature at its finest</p>
+                        <button class="btn btn-outline">Explore</button>
+                    </div>
+                </div>
+                <div class="theme-card">
+                    <div class="theme-img">
+                        <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Cultural Journeys">
+                    </div>
+                    <div class="theme-content">
+                        <h3>Cultural Journeys</h3>
+                        <p>Immerse yourself in rich traditions, heritage sites and local experiences</p>
+                        <button class="btn btn-outline">Explore</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="packages-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Popular Holiday Packages</h2>
+                <p>Handpicked experiences with the best value for your money</p>
+            </div>
+            <div class="package-filters">
+                <button class="filter-btn active">All Packages</button>
+                <button class="filter-btn">International</button>
+                <button class="filter-btn">Domestic</button>
+                <button class="filter-btn">Honeymoon</button>
+                <button class="filter-btn">Family</button>
+                <button class="filter-btn">Adventure</button>
+            </div>
+            <div class="package-cards">
+                <div class="package-card">
+                    <div class="package-img">
+                        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Bali Package">
+                        <div class="package-badge">Best Seller</div>
+                    </div>
+                    <div class="package-content">
+                        <div class="package-destination">Bali, Indonesia</div>
+                        <div class="package-duration">
+                            <i class="far fa-calendar"></i>
+                            <span>6 Days / 5 Nights</span>
+                        </div>
+                        <div class="package-highlights">
+                            <ul>
+                                <li><i class="fas fa-check"></i> 5 Star Beach Resort</li>
+                                <li><i class="fas fa-check"></i> Daily Breakfast</li>
+                                <li><i class="fas fa-check"></i> Temple & Waterfall Tours</li>
+                                <li><i class="fas fa-check"></i> Spa Treatment Included</li>
+                            </ul>
+                        </div>
+                        <div class="package-price">
+                            <div class="price">$899 <span>$1199</span></div>
+                            <button class="btn btn-primary">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="package-card">
+                    <div class="package-img">
+                        <img src="https://images.unsplash.com/photo-1596436889106-be35e843f974?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Switzerland Package">
+                        <div class="package-badge">Limited Time</div>
+                    </div>
+                    <div class="package-content">
+                        <div class="package-destination">Swiss Alps, Switzerland</div>
+                        <div class="package-duration">
+                            <i class="far fa-calendar"></i>
+                            <span>8 Days / 7 Nights</span>
+                        </div>
+                        <div class="package-highlights">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Mountain Resort Stay</li>
+                                <li><i class="fas fa-check"></i> All Meals Included</li>
+                                <li><i class="fas fa-check"></i> Glacier Express Train Ride</li>
+                                <li><i class="fas fa-check"></i> Guided Hiking Tours</li>
+                            </ul>
+                        </div>
+                        <div class="package-price">
+                            <div class="price">$1599 <span>$1899</span></div>
+                            <button class="btn btn-primary">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="package-card">
+                    <div class="package-img">
+                        <img src="https://images.unsplash.com/photo-1591808216540-3b3d5c64d0a9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Maldives Package">
+                    </div>
+                    <div class="package-content">
+                        <div class="package-destination">Maldives Paradise</div>
+                        <div class="package-duration">
+                            <i class="far fa-calendar"></i>
+                            <span>5 Days / 4 Nights</span>
+                        </div>
+                        <div class="package-highlights">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Overwater Villa</li>
+                                <li><i class="fas fa-check"></i> All Inclusive</li>
+                                <li><i class="fas fa-check"></i> Snorkeling & Diving</li>
+                                <li><i class="fas fa-check"></i> Sunset Cruise</li>
+                            </ul>
+                        </div>
+                        <div class="package-price">
+                            <div class="price">$1299 <span>$1499</span></div>
+                            <button class="btn btn-primary">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Options Section -->
+    <section class="payment-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Flexible Payment Options</h2>
+                <p>Choose from multiple secure payment methods that suit your needs</p>
+            </div>
+            <div class="payment-options">
+                <div class="payment-option">
+                    <div class="payment-icon">
+                        <i class="far fa-credit-card"></i>
+                    </div>
+                    <h3>Credit & Debit Cards</h3>
+                    <p>Visa, MasterCard, American Express</p>
+                </div>
+                <div class="payment-option">
+                    <div class="payment-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>Net Banking</h3>
+                    <p>All major banks supported</p>
+                </div>
+                <div class="payment-option">
+                    <div class="payment-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3>Digital Wallets</h3>
+                    <p>PayPal, Google Pay, Apple Pay</p>
+                </div>
+                <div class="payment-option">
+                    <div class="payment-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>EMI Options</h3>
+                    <p>Interest-free installments available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TravelCurate</h3>
+                    <p>Your intelligent travel companion that understands your preferences and curates perfect holiday experiences.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Holiday Packages</a></li>
+                        <li><a href="#">Destinations</a></li>
+                        <li><a href="#">Special Offers</a></li>
+                        <li><a href="#">Travel Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Booking Policy</a></li>
+                        <li><a href="#">Cancellation Policy</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@travelcurate.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Travel Street, Adventure City, AC 12345</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 TravelCurate. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Quiz functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options
+                    quizOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Package filter functionality
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                });
+            });
+            
+            // Tab functionality
+            const tabs = document.querySelectorAll('.tab');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    tabs.forEach(t => t.classList.remove('active'));
+                    
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
